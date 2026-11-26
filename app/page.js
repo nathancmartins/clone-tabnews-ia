@@ -21,7 +21,7 @@ async function fetchTabNewsTotalContents() {
           Accept: "application/json",
           "User-Agent": "CloneTabNews/1.0 (Next.js)",
         },
-      }
+      },
     );
 
     clearTimeout(timeout);
@@ -36,13 +36,13 @@ async function fetchTabNewsTotalContents() {
       }
     } else {
       console.warn(
-        `API TabNews retornou status ${response.status}. Utilizando valor de fallback: ${FALLBACK_TOTAL}`
+        `API TabNews retornou status ${response.status}. Utilizando valor de fallback: ${FALLBACK_TOTAL}`,
       );
     }
   } catch (error) {
     console.warn(
       "Não foi possível obter dados frescos da API do TabNews. Utilizando valor de fallback:",
-      error.message
+      error.message,
     );
   }
 
