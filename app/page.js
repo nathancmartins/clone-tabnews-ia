@@ -80,7 +80,7 @@ export default async function Home() {
       <main className="container">
         <section className="card">
           <div className="badge">
-            <span>🚧 Página temporariamente quebrada</span>
+            <span>🚧 Em construção</span>
           </div>
 
           <h1 className="message">
