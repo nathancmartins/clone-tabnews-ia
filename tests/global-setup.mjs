@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import net from "node:net";
+import dotenv from "dotenv";
 
 const require = createRequire(import.meta.url);
 
@@ -95,6 +96,8 @@ async function stopServer(serverProcess) {
 }
 
 export async function setup(project) {
+  dotenv.config({ path: ".env.development", quiet: true });
+
   const port = await getAvailablePort();
   const baseUrl = `http://127.0.0.1:${port}`;
   const nextBin = require.resolve("next/dist/bin/next");
