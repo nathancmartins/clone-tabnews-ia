@@ -16,20 +16,34 @@ async function query(queryObject) {
 }
 
 async function getNewClient() {
-  const client = new Client({
-    host: process.env.POSTGRES_HOST,
-    port: process.env.POSTGRES_PORT ? Number(process.env.POSTGRES_PORT) : 5432,
-    user: process.env.POSTGRES_USER,
-    database: process.env.POSTGRES_DB,
-    password: process.env.POSTGRES_PASSWORD,
-    ssl: getSSLValues(),
-  });
+  const client = new Client(getClientConfig());
 
   await client.connect();
   return client;
 }
 
-function getSSLValues() {
+function getClientConfig() {
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  const ssl = getSSLValues(databaseUrl);
+
+  if (databaseUrl) {
+    return {
+      connectionString: databaseUrl,
+      ssl,
+    };
+  }
+
+  return {
+    host: process.env.POSTGRES_HOST,
+    port: process.env.POSTGRES_PORT ? Number(process.env.POSTGRES_PORT) : 5432,
+    user: process.env.POSTGRES_USER,
+    database: process.env.POSTGRES_DB,
+    password: process.env.POSTGRES_PASSWORD,
+    ssl,
+  };
+}
+
+function getSSLValues(databaseUrl) {
   if (process.env.POSTGRES_CA) {
     return {
       ca: process.env.POSTGRES_CA,
@@ -44,11 +58,30 @@ function getSSLValues() {
     return true;
   }
 
+  const host = getHost(databaseUrl);
   const isLocalHost =
-    process.env.POSTGRES_HOST === "localhost" ||
-    process.env.POSTGRES_HOST === "127.0.0.1";
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "::1" ||
+    host === "[::1]";
 
-  return process.env.NODE_ENV === "production" && !isLocalHost;
+  if (isLocalHost) {
+    return false;
+  }
+
+  return process.env.NODE_ENV === "production" || Boolean(databaseUrl);
+}
+
+function getHost(databaseUrl) {
+  if (databaseUrl) {
+    try {
+      return new URL(databaseUrl).hostname;
+    } catch {
+      return undefined;
+    }
+  }
+
+  return process.env.POSTGRES_HOST;
 }
 
 const database = {

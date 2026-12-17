@@ -5,7 +5,9 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const updatedAt = new Date().toISOString();
-  const databaseName = process.env.POSTGRES_DB;
+  const databaseName = process.env.DATABASE_URL?.trim()
+    ? null
+    : process.env.POSTGRES_DB;
 
   const result = await database.query({
     text: `
