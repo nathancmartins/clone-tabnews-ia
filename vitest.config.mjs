@@ -6,5 +6,8 @@ export default defineConfig({
     globalSetup: "./tests/global-setup.mjs",
     testTimeout: 15000,
     hookTimeout: 30000,
+    expect: {
+      requireAssertions: true,
+    },
   },
 });
