@@ -1,13 +1,9 @@
-import { describe, expect, inject, test, vi } from "vitest";
+import { describe, expect, inject, test } from "vitest";
 
 const baseUrl = inject("baseUrl");
-const unusedVariable = "variavel-nao-usada";
 
 describe("Rotas da aplicação", () => {
   test("GET / retorna status 200 e exibe 'Em construção'", async () => {
-    const mockFn = vi.fn();
-    mockFn();
-
     const response = await fetch(`${baseUrl}/`);
     const body = await response.text();
 
@@ -19,11 +15,5 @@ describe("Rotas da aplicação", () => {
     const response = await fetch(`${baseUrl}/endereco-que-nao-existe`);
 
     expect(response.status).toBe(404);
-  });
-
-  test("teste com expect que nunca é executado", () => {
-    [].forEach(() => {
-      expect(true).toBe(true);
-    });
   });
 });
